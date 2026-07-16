@@ -168,6 +168,7 @@ Per operation: object with `tags: ["<Entity>"]`, `description` (markdown), `oper
 ## Issue Execution Protocol
 - Issues live in `issues/ISSUE-*.md` and end with an **Implementation Checklist** grouped by section (Schema & Migration / Module Scaffold / Router Wiring / … / Seeder / Swagger / Testing / Final Verification).
 - When the user says **"Implement section N"** or **"Implement [section name]"**, execute ONLY that section's checkboxes.
+- Each section header in an issue's Implementation Checklist ends with a ready-to-run command: ``**<Section Name>** — `/implement-section <issueId> <Section Name>` `` (e.g. `/implement-section 02.10 Seeder`). The user copies that instead of typing "Implement section N" by hand — it invokes the `implement-section` skill (`.claude/skills/implement-section/`), which resolves the issue + section and executes only that section under this protocol.
 - Do not modify files outside the section's scope unless the section explicitly requires it.
 - Do not refactor unrelated code, fix unrelated bugs, or rename anything not listed.
 - **Hard Rules are non-negotiable and override issue text.** If an issue contradicts a Hard Rule, stop and ask the user before proceeding.
@@ -228,7 +229,7 @@ When asked to generate or draft a new issue, follow this structure exactly:
 5. **Expected Behavior Snapshots** — at least one happy-path per route, one FK-not-found 404 (if applicable), one duplicate-name 409 (if applicable), one 401 (missing/invalid token), one 403 (valid token, wrong role).
 6. **Depends on** — issue IDs that must be completed first.
 7. **Acceptance criteria** — observable, testable outcomes (endpoint responses, migration runs, `/api-docs` renders), not implementation details.
-8. **Implementation Checklist** — sequenced, grouped by concern (use the section names from the Reference File Map above), granular enough that each checkbox is one Claude execution unit. Each group must be independently executable via "Implement section N".
+8. **Implementation Checklist** — sequenced, grouped by concern (use the section names from the Reference File Map above), granular enough that each checkbox is one Claude execution unit. Each group must be independently executable via "Implement section N". Every section header MUST end with its copy-paste command: ``**<Section Name>** — `/implement-section <issueId> <Section Name>` `` (e.g. `- [ ] **Seeder** — `/implement-section 02.10 Seeder``). Use the issue's own id and the exact section name.
 9. **Reference File Map** (optional override) — only include if this issue's sections deviate from the global map above.
 
 Never embed unresolved decisions. If information is missing, ask the user before writing the issue.

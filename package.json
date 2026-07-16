@@ -7,7 +7,8 @@
     "start": "nodemon ./src/index.ts",
     "generate-cuid": "npx ts-node ./prisma/seeders/local/utils/cuid-generator.ts",
     "test": "jest",
-    "test:cv": "jest --coverage"
+    "test:cv": "jest --coverage",
+    "scaffold": "npx ts-node ./scripts/scaffold/index.ts"
   },
   "prisma": {
     "seed": "ts-node prisma/seed.ts"
